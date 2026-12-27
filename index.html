@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S.O.S RPG — Ficha</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="sheet">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">S.O.S</span><span>RPG</span></div>
+    <div class="top-actions">
+      <button id="saveBtn" class="button">Salvar ficha</button>
+      <button id="exportBtn" class="button gold">Exportar .sosrpg</button>
+      <button id="importBtn" class="button">Importar ficha</button>
+      <input id="importFile" type="file" accept=".sosrpg,.json,application/json" hidden>
+      <a class="button" href="editar.html">Editar ficha</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero panel">
+      <div class="portrait-wrap">
+        <img id="sheetPortrait" class="portrait" alt="Imagem do personagem" hidden>
+        <div id="portraitPlaceholder" class="portrait-placeholder">S.O.S</div>
+      </div>
+      <div class="hero-info">
+        <p class="eyebrow">FICHA DE PERSONAGEM</p>
+        <h1 id="sheetName">Personagem sem nome</h1>
+        <div class="meta-line">
+          <span id="sheetClass">Classe não definida</span>
+          <span id="sheetLevel">Nível 1</span>
+          <span id="sheetPlayer">Jogador não definido</span>
+        </div>
+        <p id="sheetBackground" class="muted">Antecedente não definido</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><h2>Informações do personagem</h2></div>
+      <div class="info-grid">
+        <div><small>Jogador</small><strong id="infoPlayer">—</strong></div>
+        <div><small>Classe</small><strong id="infoClass">—</strong></div>
+        <div><small>Antecedente</small><strong id="infoBackground">—</strong></div>
+        <div><small>Nível</small><strong id="infoLevel">—</strong></div>
+        <div><small>Gênero</small><strong id="infoGender">—</strong></div>
+        <div><small>Idade</small><strong id="infoAge">—</strong></div>
+        <div><small>Patrimônio</small><strong id="infoWealth">—</strong></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><h2>Atributos e recursos</h2></div>
+      <div class="resource-grid">
+        <div class="resource"><small>Pontos de vida</small><div class="resource-value"><strong id="hpText">0/0</strong><button class="mini-button" data-resource="hp">Alterar vida atual</button><button class="mini-button" data-resource="hpMax">Alterar total</button></div><input id="hpRange" type="range" min="0" max="0" value="0"></div>
+        <div class="resource"><small>Vigor</small><div class="resource-value"><strong id="vigorText">0/0</strong><button class="mini-button" data-resource="vigor">Alterar vigor atual</button><button class="mini-button" data-resource="vigorMax">Alterar total</button></div><input id="vigorRange" type="range" min="0" max="0" value="0"></div>
+        <div class="resource"><small>Classe de Armadura</small><strong id="caText">—</strong><button class="mini-button" data-edit="ca">Editar CA</button></div>
+      </div>
+      <div id="sheetAttributes" class="attribute-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><h2>Dados de Sorte</h2><button id="newSessionBtn" class="button gold">Nova sessão — rolar 3D6</button></div>
+      <p class="muted">Cada dado pode ser marcado individualmente como usado ou disponível.</p>
+      <div id="luckDice" class="luck-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><h2>Perícias</h2><button class="mini-button" data-edit="skills">Editar</button></div>
+      <div id="sheetSkills" class="tag-list empty-note">Nenhuma perícia adicionada.</div>
+    </section>
+    <section class="panel">
+      <div class="section-heading"><h2>Habilidades</h2><button class="mini-button" data-edit="abilities">Editar</button></div>
+      <div id="sheetAbilities" class="entry-list empty-note">Nenhuma habilidade adicionada.</div>
+    </section>
+    <section class="panel">
+      <div class="section-heading"><h2>Magias</h2><button class="mini-button" data-edit="spells">Editar</button></div>
+      <div id="sheetSpells" class="entry-list empty-note">Nenhuma magia adicionada.</div>
+    </section>
+    <section class="panel">
+      <div class="section-heading"><h2>Armas e ataques</h2><button class="mini-button" data-edit="attacks">Editar</button></div>
+      <div id="sheetAttacks" class="entry-list empty-note">Nenhum ataque adicionado.</div>
+    </section>
+    <section class="panel">
+      <div class="section-heading"><h2>Equipamentos</h2><button class="mini-button" data-edit="equipment">Editar</button></div>
+      <div id="sheetEquipment" class="entry-list empty-note">Nenhum equipamento adicionado.</div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><h2>Rolador de dados</h2></div>
+      <div class="roller-controls">
+        <label>Quantidade<input id="rollCount" type="number" min="1" max="100" value="1"></label>
+        <label>Dado<select id="rollDie"><option>d4</option><option selected>d6</option><option>d8</option><option>d10</option><option>d12</option><option>d20</option><option>d100</option></select></label>
+        <label>Bônus / penalidade<input id="rollBonus" type="number" value="0"></label>
+        <button id="rollBtn" class="button gold">Rolar</button>
+      </div>
+      <div id="rollResult" class="roll-result">Aguardando rolagem.</div>
+      <div class="section-heading"><h3>Histórico de rolagens</h3><button id="clearHistoryBtn" class="mini-button">Apagar histórico</button></div><ol id="rollHistory" class="history"></ol>
+    </section>
+    <section class="panel calculator-panel">
+      <div class="section-heading"><h2>Calculadora</h2></div>
+      <div class="calculator" aria-label="Calculadora">
+        <output id="calcDisplay" class="calculator-display" aria-live="polite">0</output>
+        <div class="calculator-keys">
+          <button class="calc-key utility" data-calc="clear">AC</button><button class="calc-key utility" data-calc="sign">+/−</button><button class="calc-key utility" data-calc="percent">%</button><button class="calc-key operator" data-calc="/">÷</button>
+          <button class="calc-key" data-calc="7">7</button><button class="calc-key" data-calc="8">8</button><button class="calc-key" data-calc="9">9</button><button class="calc-key operator" data-calc="*">×</button>
+          <button class="calc-key" data-calc="4">4</button><button class="calc-key" data-calc="5">5</button><button class="calc-key" data-calc="6">6</button><button class="calc-key operator" data-calc="-">−</button>
+          <button class="calc-key" data-calc="1">1</button><button class="calc-key" data-calc="2">2</button><button class="calc-key" data-calc="3">3</button><button class="calc-key operator" data-calc="+">+</button>
+          <button class="calc-key utility" data-calc="backspace">⌫</button><button class="calc-key" data-calc="0">0</button><button class="calc-key" data-calc=".">.</button><button class="calc-key equals" data-calc="equals">=</button>
+        </div>
+      </div>
+    </section>
+    <div id="quickEditModal" class="modal-backdrop" hidden>
+      <section class="quick-edit-modal" role="dialog" aria-modal="true" aria-labelledby="quickEditTitle">
+        <div class="section-heading"><div><p class="eyebrow">EDIÇÃO RÁPIDA</p><h2 id="quickEditTitle">Editar item</h2></div><button type="button" class="modal-close" id="quickEditClose" aria-label="Fechar">×</button></div>
+        <div id="quickEditFields" class="quick-edit-fields"></div>
+        <div class="modal-actions"><button type="button" class="button" id="quickEditCancel">Cancelar</button><button type="button" class="button gold" id="quickEditSave">Salvar alterações</button></div>
+      </section>
+    </div>
+    <p id="statusMessage" class="status-message" role="status"></p>
+  </main>
+</body>
+</html>
